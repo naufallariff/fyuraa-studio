@@ -1,67 +1,73 @@
-# FYURAA STUDIO // CATALOG
+<div align="center">
 
-```text
-+-----------------------------------------------------------------------+
-|  WEBSITES THAT SELL. AI AGENTS THAT WORK.                             |
-|  STACK   : VITE 6 + REACT 19 + TYPESCRIPT + TAILWIND CSS v4           |
-|  DESIGN  : APPLE-CLEAN TYPOGRAPHY + NEO-BRUTALIST CARD DEPTH          |
-|  DEPLOY  : GITHUB ACTIONS -> GITHUB PAGES                             |
-+-----------------------------------------------------------------------+
-```
+<img src="docs/assets/fyuraa-readme-banner.svg" alt="Fyuraa Studio Banner" width="100%" />
 
-Public personal branding platform, proof-of-work catalog, and contract scope studio for **Fyuraa** (`github.com/naufallariff`). Built with strict Separation of Concerns, zero fabricated metrics, and accessible contrast across light and deliberate navy dark modes.
+<br /><br />
 
----
+# Fyuraa Studio
 
-## 01 / ARCHITECTURE (SEPARATION OF CONCERNS)
+**Personal branding platform, proof-of-work catalog, and contract scope studio.**
 
-```text
-fyuraa-studio/
-├── .github/workflows/       # CI (typecheck + build) and GitHub Pages deploy
-├── docs/                    # PRD.md, DESIGN.md, PROGRESS.md, client prep & assets
-├── src/
-│   ├── types/               # Domain contracts (CatalogItem, ServicePackage)
-│   ├── data/                # Pure catalog & service copy separated from UI
-│   ├── styles/              # 6-spectrum CSS tokens, brutalist physics, Tailwind v4
-│   ├── hooks/               # Theme & state hooks
-│   ├── components/          # Header, BackdropOrbit, lazy-loaded ProjectModal
-│   └── sections/            # Hero, Catalog, Services, Craft, Process, Contract
-└── fyuraa_personal_branding_web_ai_agents_catalog.html  [REFERENCE ONLY / UNTOUCHED]
-```
+<p>
+  <a href="https://naufallariff.github.io/fyuraa-studio/"><img src="https://img.shields.io/badge/Live_Site-GitHub_Pages-c6f32f?style=for-the-badge&labelColor=101522" alt="Live Site" /></a>
+  <img src="https://img.shields.io/badge/Vite-6-6842f5?style=for-the-badge&logo=vite&logoColor=white&labelColor=101522" alt="Vite 6" />
+  <img src="https://img.shields.io/badge/React-19-06d6c6?style=for-the-badge&logo=react&logoColor=black&labelColor=101522" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-5.7-185be8?style=for-the-badge&logo=typescript&logoColor=white&labelColor=101522" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white&labelColor=101522" alt="Tailwind CSS v4" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-ff853c?style=for-the-badge&labelColor=101522" alt="MIT License" /></a>
+</p>
 
-> **Note:** `fyuraa_personal_branding_web_ai_agents_catalog.html` is preserved untouched as the original visual reference and is excluded from the Vite runtime bundle.
+</div>
 
 ---
 
-## 02 / QUICK START
+## Overview
+
+**Fyuraa Studio** presents custom landing pages, web/desktop builds, and practical AI agent workflows for SMEs, companies, and communities. Every project entry is backed by inspectable repositories, live deployments, and honest status labels (`Live`, `Case Study`, `Template`) with zero fabricated metrics.
+
+---
+
+## Architecture (Separation of Concerns)
+
+| Layer | Directory | Responsibility |
+| :--- | :--- | :--- |
+| **Contracts** | `src/types/` | Domain TypeScript interfaces (`CatalogItem`, `ServicePackage`) |
+| **Content** | `src/data/` | Pure catalog items and service copy separated from UI |
+| **Design Tokens** | `src/styles/` | 6-spectrum tokens, brutalist card physics, Tailwind CSS v4 |
+| **State** | `src/hooks/` | Reusable theme and UI state hooks |
+| **Components** | `src/components/` | `Header`, `BackdropOrbit`, and lazy-loaded `ProjectModal` |
+| **Sections** | `src/sections/` | `Hero`, `Catalog`, `Services`, `Craft`, `Process`, `Contract` |
+| **Docs & Assets** | `docs/` | `PRD.md`, `DESIGN.md`, `PROGRESS.md`, and curated media assets |
+
+> **Reference Notice:** `fyuraa_personal_branding_web_ai_agents_catalog.html` is preserved untouched as the original visual reference and is excluded from the Vite runtime bundle.
+
+---
+
+## Quick Start
 
 ```bash
 # Install dependencies
 npm install
 
-# Run local development server
+# Start local development server
 npm run dev
 
-# Typecheck & production build
+# Run typecheck and production build
 npm run typecheck
 npm run build
 ```
 
 ---
 
-## 03 / DESIGN & HONESTY GUARDRAILS
+## Governance & Links
 
-- **Zero Fake Proof:** No fabricated client counts, revenue figures, or synthetic testimonials.
-- **Strict Status Labels:** `Live` (deployed apps), `Case Study` (client builds), and `Template` (deployable blueprints).
-- **Accessibility:** `>= 44x44px` interactive targets, `3px` visible focus rings, and full `prefers-reduced-motion` support.
+<div align="left">
 
----
+- **Product Requirements:** [docs/PRD.md](docs/PRD.md)
+- **Design System:** [docs/DESIGN.md](docs/DESIGN.md)
+- **Progress Tracker:** [docs/PROGRESS.md](docs/PROGRESS.md)
+- **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+- **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md)
+- **License:** [LICENSE](LICENSE)
 
-## 04 / DOCUMENTATION & GOVERNANCE
-
-- [Product Requirements](docs/PRD.md)
-- [Design System Specification](docs/DESIGN.md)
-- [Progress Tracker](docs/PROGRESS.md)
-- [Changelog](CHANGELOG.md)
-- [Contributing Guide](CONTRIBUTING.md)
-- [License (MIT)](LICENSE)
+</div>

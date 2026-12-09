@@ -1,0 +1,59 @@
+<svg width="1200" height="320" viewBox="0 0 1200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0c0f17" />
+      <stop offset="100%" stop-color="#141a29" />
+    </linearGradient>
+    <style>
+      .orbit-cw { transform-origin: 960px 160px; animation: spinCW 28s linear infinite; }
+      .orbit-ccw { transform-origin: 960px 160px; animation: spinCCW 38s linear infinite; }
+      .pulse-dot { animation: pulse 3s ease-in-out infinite; }
+      @keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+      @media (prefers-reduced-motion: reduce) {
+        .orbit-cw, .orbit-ccw, .pulse-dot { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="320" rx="24" fill="url(#bgGrad)" />
+  <rect x="1.5" y="1.5" width="1197" height="317" rx="22.5" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3" />
+
+  <!-- Subtle Spectrum Glows -->
+  <circle cx="160" cy="70" r="140" fill="#06d6c6" fill-opacity="0.08" />
+  <circle cx="960" cy="160" r="180" fill="#6842f5" fill-opacity="0.12" />
+
+  <!-- Animated Orbits (Right) -->
+  <g class="orbit-cw">
+    <circle cx="960" cy="160" r="118" stroke="#06d6c6" stroke-width="1.8" stroke-dasharray="8 10" />
+    <circle cx="1078" cy="160" r="7" fill="#c6f32f" />
+  </g>
+  <g class="orbit-ccw">
+    <circle cx="960" cy="160" r="82" stroke="#6842f5" stroke-width="1.8" stroke-dasharray="5 8" />
+    <circle cx="960" cy="78" r="5" fill="#ff853c" />
+  </g>
+  <circle cx="960" cy="160" r="42" fill="#101522" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2" />
+  <circle cx="960" cy="160" r="10" fill="#06d6c6" class="pulse-dot" />
+
+  <!-- Eyebrow Pill -->
+  <rect x="64" y="54" width="236" height="32" rx="16" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18" />
+  <circle cx="84" cy="70" r="5" fill="#c6f32f" class="pulse-dot" />
+  <text x="98" y="75" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" letter-spacing="1.2">FYURAA STUDIO / CATALOG</text>
+
+  <!-- Main Headline -->
+  <text x="64" y="142" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.2">Websites that sell.</text>
+  <text x="64" y="194" fill="#06d6c6" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.2">AI agents that work.</text>
+
+  <!-- Subtitle -->
+  <text x="64" y="236" fill="#9da4b6" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif" font-size="16" font-weight="500">Apple-clean typography, neo-brutalist card depth, and grounded proof of work.</text>
+
+  <!-- Spectrum Bar -->
+  <rect x="64" y="268" width="44" height="6" rx="3" fill="#06d6c6" />
+  <rect x="114" y="268" width="44" height="6" rx="3" fill="#185be8" />
+  <rect x="164" y="268" width="44" height="6" rx="3" fill="#6842f5" />
+  <rect x="214" y="268" width="44" height="6" rx="3" fill="#c51b62" />
+  <rect x="264" y="268" width="44" height="6" rx="3" fill="#ff853c" />
+  <rect x="314" y="268" width="44" height="6" rx="3" fill="#c6f32f" />
+</svg>
