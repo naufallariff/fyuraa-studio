@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fyuraa — Web Engineering, Bold Landing Pages & AI Agents Setup</title>
+  <meta name="description" content="Fyuraa builds high-clarity landing pages and practical AI agent workflows for SMEs, companies, and communities. Inspect live builds and GitHub proof of work." />
+
+  <!-- Typography: Apple SF Pro / Clean System Sans-Serif & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Inter"', 'system-ui', 'sans-serif'],
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            fyura: {
+              aqua: '#06d6c6',
+              blue: '#185be8',
+              violet: '#6842f5',
+              pink: '#c51b62',
+              orange: '#ff853c',
+              lime: '#c6f32f',
+              ink: '#101522',
+              surface: '#1f273b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       FYURAA DESIGN SYSTEM TOKENS (APPLE-CLEAN TYPOGRAPHY + BRUTALIST CARD STACK)
+       ========================================================================== */
+    :root {
+      /* Core Spectrum Tokens */
+      --aqua: #06d6c6;
+      --blue: #185be8;
+      --violet: #6842f5;
+      --pink: #c51b62;
+      --orange: #ff853c;
+      --lime: #c6f32f;
+
+      /* Light Mode Surface & Ink Pairs */
+      --canvas: #f5f5f7;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --surface-subtle: #ebedf2;
+      --ink: #111318;
+      --ink-secondary: #515664;
+      --border-subtle: rgba(17, 19, 24, 0.14);
+      --border-strong: #111318;
+      --brutal-shadow: #111318;
+
+      /* Field & Control Tokens */
+      --field-bg: #ffffff;
+      --field-ink: #111318;
+      --focus-ring: #185be8;
+
+      /* Subtle Ambient Glows */
+      --ambient-a: color-mix(in srgb, var(--aqua) 12%, transparent);
+      --ambient-b: color-mix(in srgb, var(--violet) 10%, transparent);
+      --ambient-c: color-mix(in srgb, var(--lime) 14%, transparent);
+    }
+
+    html.dark {
+      /* Deliberate Navy-Tinted Dark Mode */
+      --canvas: #0c0f17;
+      --surface: rgba(23, 29, 44, 0.90);
+      --surface-solid: #161c2b;
+      --surface-subtle: #1f273b;
+      --ink: #f5f5f7;
+      --ink-secondary: #9da4b6;
+      --border-subtle: rgba(255, 255, 255, 0.16);
+      --border-strong: rgba(255, 255, 255, 0.42);
+      --brutal-shadow: #000000;
+
+      --field-bg: #182034;
+      --field-ink: #f5f5f7;
+      --focus-ring: #c6f32f;
+
+      --ambient-a: color-mix(in srgb, var(--aqua) 11%, transparent);
+      --ambient-b: color-mix(in srgb, var(--violet) 14%, transparent);
+      --ambient-c: color-mix(in srgb, var(--blue) 12%, transparent);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      transition: background-color 240ms cubic-bezier(0.22, 1, 0.36, 1), color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Apple-Clean Display Typography */
+    .font-display-bold {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Global Workspace Backdrop */
+    .fyura-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 14% 12%, var(--ambient-a), transparent 45%),
+        radial-gradient(circle at 86% 18%, var(--ambient-b), transparent 46%),
+        radial-gradient(circle at 50% 90%, var(--ambient-c), transparent 50%);
+    }
+
+    /* Frosted Glass Header & Filter Bar */
+    .glass-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    /* Brutalist Tactile Card with Smooth Apple Physics */
+    .brutal-card {
+      background: var(--surface-solid);
+      border: 2px solid var(--border-strong);
+      box-shadow: 5px 5px 0px var(--brutal-shadow);
+      transition:
+        transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 220ms ease;
+      will-change: transform;
+    }
+
+    /* Slight Intentional Tilts (Straightens Smoothly on Hover/Focus) */
+    .tilt-left-1 {
+      transform: rotate(-1.35deg);
+    }
+    .tilt-right-1 {
+      transform: rotate(1.25deg);
+    }
+    .tilt-left-2 {
+      transform: rotate(-0.85deg);
+    }
+    .tilt-right-2 {
+      transform: rotate(1.6deg);
+    }
+
+    .brutal-card:hover,
+    .brutal-card:focus-within {
+      transform: rotate(0deg) translateY(-4px);
+      box-shadow: 8px 8px 0px var(--brutal-shadow);
+    }
+
+    /* Stacked Card Deck Effect (Hero Flagship & Featured Cards) */
+    .card-stack-wrapper {
+      position: relative;
+    }
+    .card-stack-back-1 {
+      position: absolute;
+      inset: 0;
+      border-radius: 1.75rem;
+      background: var(--violet);
+      border: 2px solid var(--border-strong);
+      transform: rotate(-3.2deg) translate(-6px, 6px);
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+    }
+    .card-stack-back-2 {
+      position: absolute;
+      inset: 0;
+      border-radius: 1.75rem;
+      background: var(--aqua);
+      border: 2px solid var(--border-strong);
+      transform: rotate(2.6deg) translate(7px, 4px);
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1;
+    }
+    .card-stack-wrapper:hover .card-stack-back-1 {
+      transform: rotate(-4.8deg) translate(-11px, 9px);
+    }
+    .card-stack-wrapper:hover .card-stack-back-2 {
+      transform: rotate(4.2deg) translate(12px, 7px);
+    }
+
+    /* Black Orbit Hero Card (tone="ink" with guaranteed white foreground pair) */
+    .ink-orbit-card {
+      background: #101522;
+      color: #ffffff;
+      border: 2px solid var(--border-strong);
+      box-shadow: 6px 6px 0px var(--brutal-shadow);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ink-orbit-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 9px 9px 0px var(--brutal-shadow);
+    }
+
+    /* Spectrum Pill & Focus Rules */
+    .focus-ring:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .pill-focus-within:focus-within {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Primary Lime CTA Button (Brutalist Tactile Press) */
+    .btn-lime {
+      background-color: var(--lime);
+      color: #101522;
+      border: 2px solid #101522;
+      box-shadow: 3px 3px 0px #101522;
+      font-weight: 700;
+      transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-lime:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px #101522;
+    }
+
+    .btn-lime:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #101522;
+    }
+
+    /* Secondary Button */
+    .btn-secondary {
+      background-color: var(--field-bg);
+      color: var(--field-ink);
+      border: 2px solid var(--border-strong);
+      box-shadow: 3px 3px 0px var(--brutal-shadow);
+      font-weight: 600;
+      transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-secondary:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px var(--brutal-shadow);
+    }
+
+    .btn-secondary:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--brutal-shadow);
+    }
+
+    /* Form Controls */
+    .field-control {
+      background-color: var(--field-bg);
+      color: var(--field-ink);
+      border: 2px solid var(--border-strong);
+      transition: border-color 140ms ease;
+    }
+
+    .field-control:focus {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 1px;
+    }
+
+    /* Subtle Orbit Spin Animation (Respects Reduced Motion) */
+    @keyframes orbitSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .orbit-spin {
+      transform-origin: center;
+      animation: orbitSlow 48s linear infinite;
+    }
+
+    .orbit-spin-reverse {
+      transform-origin: center;
+      animation: orbitSlow 62s linear infinite reverse;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orbit-spin,
+      .orbit-spin-reverse {
+        animation: none !important;
+      }
+      .brutal-card,
+      .tilt-left-1,
+      .tilt-right-1,
+      .tilt-left-2,
+      .tilt-right-2,
+      .card-stack-back-1,
+      .card-stack-back-2,
+      .ink-orbit-card,
+      .btn-lime,
+      .btn-secondary,
+      body {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(120, 134, 168, 0.35);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#c6f32f] selection:text-[#101522]">
+
+  <!-- GLOBAL WORKSPACE BACKDROP -->
+  <div class="fyura-backdrop" aria-hidden="true">
+    <svg class="w-full h-full opacity-35 dark:opacity-25" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+      <circle cx="1320" cy="140" r="240" stroke="#06d6c6" stroke-width="1.2" stroke-dasharray="6 10" class="orbit-spin" />
+      <circle cx="1320" cy="140" r="170" stroke="#6842f5" stroke-width="1" stroke-opacity="0.6" />
+      <circle cx="110" cy="760" r="260" stroke="#185be8" stroke-width="1.2" stroke-dasharray="4 12" class="orbit-spin-reverse" />
+    </svg>
+  </div>
+
+  <!-- ========================================================================
+       1. TOP NAVIGATION BAR (APPLE-CLEAN GLASS BAR)
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 glass-panel border-x-0 border-t-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Identity -->
+      <a href="#top" class="flex items-center gap-3 min-h-[44px] pr-2 rounded-xl focus-ring">
+        <span class="relative flex h-9 w-9 items-center justify-center rounded-xl bg-[#101522] border-2 border-[#101522] dark:border-white/30">
+          <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="11" stroke="#06d6c6" stroke-width="2.2" />
+            <circle cx="16" cy="16" r="6" stroke="#6842f5" stroke-width="2.2" />
+            <circle cx="24" cy="9" r="3.2" fill="#c6f32f" />
+          </svg>
+        </span>
+        <span class="font-display-bold text-xl font-extrabold tracking-tight">Fyuraa</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-2">
+        <a href="#catalog" class="px-3.5 py-2 min-h-[44px] inline-flex items-center rounded-xl text-sm font-semibold hover:bg-black/5 dark:hover:bg-white/10 transition-colors focus-ring">Work</a>
+        <a href="#services" class="px-3.5 py-2 min-h-[44px] inline-flex items-center rounded-xl text-sm font-semibold hover:bg-black/5 dark:hover:bg-white/10 transition-colors focus-ring">Services</a>
+        <a href="#capabilities" class="px-3.5 py-2 min-h-[44px] inline-flex items-center rounded-xl text-sm font-semibold hover:bg-black/5 dark:hover:bg-white/10 transition-colors focus-ring">Craft</a>
+        <a href="#process" class="px-3.5 py-2 min-h-[44px] inline-flex items-center rounded-xl text-sm font-semibold hover:bg-black/5 dark:hover:bg-white/10 transition-colors focus-ring">Process</a>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2.5">
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle color theme"
+          class="btn-secondary h-11 w-11 rounded-xl inline-flex items-center justify-center focus-ring"
+          title="Switch Light / Dark Mode"
+        >
+          <svg id="iconSun" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="iconMoon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <a
+          href="#contract"
+          class="btn-lime h-11 px-4 sm:px-5 rounded-xl inline-flex items-center gap-2 text-sm focus-ring"
+        >
+          <span>Hire Me</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M13 5l7 7-7 7"></path>
+          </svg>
+        </a>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+          aria-label="Open navigation menu"
+          class="md:hidden btn-secondary h-11 w-11 rounded-xl inline-flex items-center justify-center focus-ring"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileNav" class="hidden md:hidden border-t border-[var(--border-subtle)] px-4 py-3 space-y-1">
+      <a href="#catalog" class="mobile-nav-link block px-3 py-3 rounded-xl font-semibold text-sm hover:bg-black/5 dark:hover:bg-white/10">Work Catalog</a>
+      <a href="#services" class="mobile-nav-link block px-3 py-3 rounded-xl font-semibold text-sm hover:bg-black/5 dark:hover:bg-white/10">Services</a>
+      <a href="#capabilities" class="mobile-nav-link block px-3 py-3 rounded-xl font-semibold text-sm hover:bg-black/5 dark:hover:bg-white/10">Craft</a>
+      <a href="#process" class="mobile-nav-link block px-3 py-3 rounded-xl font-semibold text-sm hover:bg-black/5 dark:hover:bg-white/10">Process</a>
+      <a href="#contract" class="mobile-nav-link block px-3 py-3 rounded-xl font-bold text-sm text-[#185be8] dark:text-[#c6f32f]">Start a Contract</a>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16 pb-28 space-y-24 sm:space-y-32">
+
+    <!-- ========================================================================
+         2. HERO SECTION (APPLE-STYLE TYPOGRAPHY + STACKED BRUTALIST CARD DECK)
+         ======================================================================== -->
+    <section aria-labelledby="hero-heading" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Left Column: High-Impact Minimal Typography -->
+      <div class="lg:col-span-7 space-y-7">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full brutal-card text-xs font-mono font-bold">
+          <span class="h-2.5 w-2.5 rounded-full bg-[#06d6c6]"></span>
+          <span>NAUFAL ARIFF &bull; AVAILABLE FOR CONTRACTS</span>
+        </div>
+
+        <h1 id="hero-heading" class="font-display-bold text-5xl sm:text-6xl lg:text-[4.35rem] font-extrabold leading-[1.02]">
+          Websites that sell.
+          <span class="block text-[#185be8] dark:text-[#06d6c6]">AI agents that work.</span>
+        </h1>
+
+        <p class="text-lg sm:text-xl font-medium leading-relaxed max-w-xl text-[var(--ink-secondary)]">
+          Landing pages and custom AI agent setups for <strong class="text-[var(--ink)] font-semibold">SMEs, companies, and communities</strong>. Built with clean code you can inspect live.
+        </p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="flex flex-wrap items-center gap-3.5 pt-1">
+          <a href="#catalog" class="btn-lime h-12 px-6 rounded-2xl inline-flex items-center gap-2.5 text-sm sm:text-base focus-ring">
+            <span>See Live Work</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12l7 7 7-7"></path>
+            </svg>
+          </a>
+
+          <a
+            href="https://fyura-productivity.vercel.app/dashboard"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary h-12 px-5 rounded-2xl inline-flex items-center gap-2 text-sm sm:text-base focus-ring"
+          >
+            <span>Open Fyura App</span>
+            <svg class="w-4 h-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17L17 7M7 7h10v10"></path>
+            </svg>
+          </a>
+
+          <a
+            href="https://github.com/naufallariff"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary h-12 px-4 rounded-2xl inline-flex items-center gap-2 text-sm focus-ring"
+            aria-label="Inspect GitHub Profile naufallariff"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+            </svg>
+            <span class="font-mono text-xs sm:text-sm">GitHub</span>
+          </a>
+        </div>
+
+        <!-- Honest Proof Strip (Zero Hype, Pure Facts) -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-3">
+          <div class="brutal-card tilt-left-2 rounded-2xl p-3.5 sm:p-4">
+            <div class="font-mono text-[11px] uppercase text-[var(--ink-secondary)]">Proof</div>
+            <div class="font-display-bold text-base sm:text-lg font-extrabold mt-0.5">Live Code</div>
+          </div>
+          <div class="brutal-card tilt-right-1 rounded-2xl p-3.5 sm:p-4">
+            <div class="font-mono text-[11px] uppercase text-[var(--ink-secondary)]">Scope</div>
+            <div class="font-display-bold text-base sm:text-lg font-extrabold mt-0.5">Web + AI</div>
+          </div>
+          <div class="brutal-card tilt-left-1 rounded-2xl p-3.5 sm:p-4">
+            <div class="font-mono text-[11px] uppercase text-[var(--ink-secondary)]">Clients</div>
+            <div class="font-display-bold text-base sm:text-lg font-extrabold mt-0.5">SME &amp; Teams</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Stacked Brutalist Card Deck (Tumpuk Kartu) -->
+      <div class="lg:col-span-5 px-2 sm:px-4">
+        <div class="card-stack-wrapper">
+          <!-- Stacked Back Cards -->
+          <div class="card-stack-back-1" aria-hidden="true"></div>
+          <div class="card-stack-back-2" aria-hidden="true"></div>
+
+          <!-- Top Flagship Card -->
+          <article class="ink-orbit-card relative z-10 overflow-hidden rounded-[1.75rem] p-6 sm:p-8 flex flex-col justify-between space-y-6">
+            <svg class="absolute -right-14 -top-14 w-64 h-64 opacity-75 pointer-events-none" viewBox="0 0 260 260" fill="none" aria-hidden="true">
+              <circle cx="130" cy="130" r="105" stroke="#06d6c6" stroke-width="1.5" stroke-dasharray="6 8" class="orbit-spin" />
+              <circle cx="130" cy="130" r="76" stroke="#6842f5" stroke-width="1.75" />
+              <circle cx="206" cy="130" r="6" fill="#c6f32f" />
+            </svg>
+
+            <div class="relative z-10 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-mono font-bold text-[#c6f32f]">
+                  <span class="h-2 w-2 rounded-full bg-[#c6f32f]"></span>
+                  REAL DEPLOYED SAMPLE
+                </span>
+                <span class="font-mono text-xs text-white/70">2026</span>
+              </div>
+
+              <h2 class="font-display-bold text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                Fyura Productivity
+              </h2>
+              <p class="text-sm text-white/80 leading-relaxed">
+                My flagship personal productivity app. Built from scratch with 12-column draggable Bento grids, time-block tracking, and spectrum glass tokens.
+              </p>
+
+              <!-- Compact Preview Box -->
+              <div class="rounded-2xl bg-white/[0.06] border border-white/15 p-4 space-y-2.5">
+                <div class="flex items-center justify-between text-xs font-mono text-white/80">
+                  <span>fyura-productivity.vercel.app</span>
+                  <span class="px-2 py-0.5 rounded bg-[#06d6c6]/20 text-[#06d6c6] font-bold">LIVE</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span class="px-2.5 py-1 rounded-lg bg-white/10 font-mono text-[11px]">Next.js</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white/10 font-mono text-[11px]">TypeScript</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white/10 font-mono text-[11px]">PostgreSQL</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative z-10 pt-2 flex flex-wrap items-center gap-3">
+              <a
+                href="https://fyura-productivity.vercel.app/dashboard"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-lime h-11 px-4 rounded-xl inline-flex items-center gap-2 text-xs sm:text-sm focus-ring"
+              >
+                <span>Open Dashboard</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <path d="M7 17L17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <a
+                href="https://github.com/naufallariff/fyura-productivity/tree/main"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="h-11 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/25 inline-flex items-center gap-2 text-xs sm:text-sm font-semibold transition-colors focus-ring"
+              >
+                <span>View Code</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         3. PROOF-OF-WORK CATALOG (TILTED BRUTALIST CARDS, MINIMAL COPY)
+         ======================================================================== -->
+    <section id="catalog" aria-labelledby="catalog-heading" class="space-y-8 scroll-mt-24">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="space-y-2 max-w-xl">
+          <div class="font-mono text-xs font-bold uppercase tracking-wider text-[#185be8] dark:text-[#06d6c6]">
+            01 / SELECTED WORK
+          </div>
+          <h2 id="catalog-heading" class="font-display-bold text-4xl sm:text-5xl font-extrabold">
+            Real builds. Zero fluff.
+          </h2>
+          <p class="text-base text-[var(--ink-secondary)]">
+            Live apps are labeled <strong class="text-[var(--ink)]">Live</strong>. Ready-to-deploy client architectures are labeled <strong class="text-[var(--ink)]">Template</strong>.
+          </p>
+        </div>
+
+        <!-- Search Input -->
+        <div class="pill-focus-within field-control rounded-2xl px-3.5 h-11 flex items-center gap-2 min-w-[240px]">
+          <svg class="w-4 h-4 opacity-60 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            id="catalogSearch"
+            type="search"
+            placeholder="Filter by stack or type..."
+            aria-label="Filter projects by stack or type"
+            class="bg-transparent w-full text-sm focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-2">
+        <div role="tablist" aria-label="Filter projects by category" class="flex flex-wrap items-center gap-2.5">
+          <button type="button" data-filter="all" class="filter-btn h-11 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all focus-ring bg-[#101522] text-[#c6f32f] border-2 border-[#101522] dark:bg-[#c6f32f] dark:text-[#101522]">
+            All
+          </button>
+          <button type="button" data-filter="web-app" class="filter-btn btn-secondary h-11 px-4 rounded-xl text-xs sm:text-sm focus-ring">
+            Web Apps
+          </button>
+          <button type="button" data-filter="landing-page" class="filter-btn btn-secondary h-11 px-4 rounded-xl text-xs sm:text-sm focus-ring">
+            Landing Pages
+          </button>
+          <button type="button" data-filter="ai-agent" class="filter-btn btn-secondary h-11 px-4 rounded-xl text-xs sm:text-sm focus-ring">
+            AI Agents
+          </button>
+        </div>
+
+        <div aria-live="polite" role="status" class="font-mono text-xs text-[var(--ink-secondary)] tabular-nums">
+          <span id="catalogCount" class="font-bold text-[var(--ink)]">6</span> items
+        </div>
+      </div>
+
+      <!-- Tilted Brutalist Catalog Grid -->
+      <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 pt-2">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="catalogEmptyState" class="hidden brutal-card rounded-3xl p-10 text-center max-w-lg mx-auto space-y-4">
+        <h3 class="font-display-bold text-2xl font-extrabold">No matching builds.</h3>
+        <p class="text-sm text-[var(--ink-secondary)]">
+          Try clearing your search or switching back to all categories.
+        </p>
+        <button id="resetFiltersBtn" type="button" class="btn-lime h-11 px-5 rounded-xl text-sm focus-ring">
+          Reset Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         4. SERVICES (APPLE-GRADE HEADLINES + STACKED/TILTED BRUTALIST CARDS)
+         ======================================================================== -->
+    <section id="services" aria-labelledby="services-heading" class="space-y-10 scroll-mt-24">
+      <div class="max-w-2xl space-y-2">
+        <div class="font-mono text-xs font-bold uppercase tracking-wider text-[#6842f5] dark:text-[#c6f32f]">
+          02 / SERVICES
+        </div>
+        <h2 id="services-heading" class="font-display-bold text-4xl sm:text-5xl font-extrabold">
+          Built for SMEs, companies, and communities.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch pt-2">
+        <!-- Service 1 -->
+        <article class="brutal-card tilt-left-1 rounded-3xl p-7 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-lg text-xs font-mono font-bold bg-[#185be8] text-white">
+                01 / WEB
+              </span>
+              <span class="font-mono text-xs text-[var(--ink-secondary)]">Landing Page</span>
+            </div>
+
+            <h3 class="font-display-bold text-2xl sm:text-3xl font-extrabold">
+              Landing Pages
+            </h3>
+            <p class="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
+              Clear positioning, fast mobile loading, and direct lead capture for UMKM, startups, and community hubs.
+            </p>
+
+            <ul class="space-y-2 text-sm font-medium pt-2">
+              <li class="flex items-center gap-2.5">
+                <span class="h-2 w-2 rounded-full bg-[#185be8] shrink-0"></span>
+                <span>Sharp copywriting &amp; layout</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-2 w-2 rounded-full bg-[#185be8] shrink-0"></span>
+                <span>Responsive mobile-first UI</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-2 w-2 rounded-full bg-[#185be8] shrink-0"></span>
+                <span>Full code &amp; deployment handover</span>
+              </li>
+            </ul>
+          </div>
+
+          <button
+            type="button"
+            data-select-service="Landing Page Build"
+            class="select-service-btn btn-secondary w-full h-11 px-4 rounded-xl text-sm inline-flex items-center justify-center gap-2 focus-ring"
+          >
+            <span>Book Landing Page</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M5 12h14M13 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        </article>
+
+        <!-- Service 2 (Stacked Highlight Card) -->
+        <div class="card-stack-wrapper">
+          <div class="card-stack-back-1" aria-hidden="true"></div>
+          <article class="ink-orbit-card relative z-10 rounded-3xl p-7 h-full flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-lg text-xs font-mono font-bold bg-[#c6f32f] text-[#101522]">
+                  02 / AI AGENTS
+                </span>
+                <span class="font-mono text-xs text-white/75">Automation</span>
+              </div>
+
+              <h3 class="font-display-bold text-2xl sm:text-3xl font-extrabold text-white">
+                AI Agents Setup
+              </h3>
+              <p class="text-sm sm:text-base text-white/80 leading-relaxed">
+                Grounded AI assistants trained on your actual business docs to handle FAQs, lead triage, and internal SOP lookup.
+              </p>
+
+              <ul class="space-y-2 text-sm font-medium text-white/90 pt-2">
+                <li class="flex items-center gap-2.5">
+                  <span class="h-2 w-2 rounded-full bg-[#c6f32f] shrink-0"></span>
+                  <span>Strict anti-hallucination guardrails</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-2 w-2 rounded-full bg-[#c6f32f] shrink-0"></span>
+                  <span>Custom knowledge &amp; FAQ grounding</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="h-2 w-2 rounded-full bg-[#c6f32f] shrink-0"></span>
+                  <span>Clean human handoff rules</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              data-select-service="AI Agents Setup"
+              class="select-service-btn btn-lime w-full h-11 px-4 rounded-xl text-sm inline-flex items-center justify-center gap-2 focus-ring"
+            >
+              <span>Book AI Agent Setup</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path d="M5 12h14M13 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </article>
+        </div>
+
+        <!-- Service 3 -->
+        <article class="brutal-card tilt-right-1 rounded-3xl p-7 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-lg text-xs font-mono font-bold bg-[#c51b62] text-white">
+                03 / BUNDLE
+              </span>
+              <span class="font-mono text-xs text-[var(--ink-secondary)]">Web + AI</span>
+            </div>
+
+            <h3 class="font-display-bold text-2xl sm:text-3xl font-extrabold">
+              Site + AI Concierge
+            </h3>
+            <p class="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
+              A high-contrast brand landing page paired with an embedded AI assistant that answers visitor questions 24/7.
+            </p>
+
+            <ul class="space-y-2 text-sm font-medium pt-2">
+              <li class="flex items-center gap-2.5">
+                <span class="h-2 w-2 rounded-full bg-[#c51b62] shrink-0"></span>
+                <span>Custom landing page + copy</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-2 w-2 rounded-full bg-[#c51b62] shrink-0"></span>
+                <span>Embedded AI assistant setup</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="h-2 w-2 rounded-full bg-[#c51b62] shrink-0"></span>
+                <span>Post-launch prompt tuning</span>
+              </li>
+            </ul>
+          </div>
+
+          <button
+            type="button"
+            data-select-service="Full Landing Page + AI Agent"
+            class="select-service-btn btn-secondary w-full h-11 px-4 rounded-xl text-sm inline-flex items-center justify-center gap-2 focus-ring"
+          >
+            <span>Book Full Launch</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M5 12h14M13 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         5. CAPABILITY MATRIX (APPLE-STYLE TYPOGRAPHIC PUNCH)
+         ======================================================================== -->
+    <section id="capabilities" aria-labelledby="capabilities-heading" class="space-y-8 scroll-mt-24">
+      <div class="max-w-2xl space-y-2">
+        <div class="font-mono text-xs font-bold uppercase tracking-wider text-[#06d6c6]">
+          03 / CRAFT
+        </div>
+        <h2 id="capabilities-heading" class="font-display-bold text-4xl sm:text-5xl font-extrabold">
+          Design, code, and AI in one workflow.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <div class="md:col-span-7 brutal-card tilt-left-2 rounded-3xl p-7 space-y-3">
+          <div class="font-mono text-xs font-bold text-[#6842f5] dark:text-[#b49dff]">DESIGN SYSTEMS</div>
+          <h3 class="font-display-bold text-2xl sm:text-3xl font-extrabold">
+            Typography that leads. Contrast that holds.
+          </h3>
+          <p class="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
+            Token-driven light and dark themes, tabular numbers, and clean visual hierarchy so visitors understand your product immediately.
+          </p>
+        </div>
+
+        <div class="md:col-span-5 brutal-card tilt-right-1 rounded-3xl p-7 space-y-3">
+          <div class="font-mono text-xs font-bold text-[#098f84] dark:text-[#06d6c6]">MODERN WEB</div>
+          <h3 class="font-display-bold text-2xl sm:text-3xl font-extrabold">
+            Fast, accessible builds.
+          </h3>
+          <p class="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
+            Next.js, React, TypeScript, and Tailwind CSS engineered with zero layout shift and full keyboard support.
+          </p>
+        </div>
+
+        <div class="md:col-span-5 brutal-card tilt-left-1 rounded-3xl p-7 space-y-3">
+          <div class="font-mono text-xs font-bold text-[#c75512] dark:text-[#ff853c]">AI AGENTS</div>
+          <h3 class="font-display-bold text-2xl sm:text-3xl font-extrabold">
+            Grounded, not guessing.
+          </h3>
+          <p class="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
+            Clear system instructions, knowledge retrieval, and safe fallbacks tailored to real business rules.
+          </p>
+        </div>
+
+        <div class="md:col-span-7 brutal-card tilt-right-2 rounded-3xl p-7 space-y-3">
+          <div class="font-mono text-xs font-bold text-[#c51b62] dark:text-[#ff7ab2]">PRODUCT COPY</div>
+          <h3 class="font-display-bold text-2xl sm:text-3xl font-extrabold">
+            Honest words that convert.
+          </h3>
+          <p class="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
+            No inflated claims or filler buzzwords. Just crisp English or Bahasa Indonesia positioning that builds genuine buyer trust.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         6. HOW I BUILD (3 CLEAN STEPS)
+         ======================================================================== -->
+    <section id="process" aria-labelledby="process-heading" class="space-y-8 scroll-mt-24">
+      <div class="max-w-2xl space-y-2">
+        <div class="font-mono text-xs font-bold uppercase tracking-wider text-[#185be8] dark:text-[#06d6c6]">
+          04 / PROCESS
+        </div>
+        <h2 id="process-heading" class="font-display-bold text-4xl sm:text-5xl font-extrabold">
+          Three steps to launch.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="brutal-card tilt-left-1 rounded-3xl p-7 space-y-2.5">
+          <div class="font-mono text-xs font-bold text-[#185be8] dark:text-[#06d6c6]">01 / SCOPE</div>
+          <h3 class="font-display-bold text-2xl font-extrabold">Align goals</h3>
+          <p class="text-sm text-[var(--ink-secondary)] leading-relaxed">
+            Define your audience, core offer, and exact deliverables before writing code.
+          </p>
+        </div>
+
+        <div class="brutal-card rounded-3xl p-7 space-y-2.5">
+          <div class="font-mono text-xs font-bold text-[#6842f5] dark:text-[#c6f32f]">02 / BUILD</div>
+          <h3 class="font-display-bold text-2xl font-extrabold">Review live early</h3>
+          <p class="text-sm text-[var(--ink-secondary)] leading-relaxed">
+            Test a live staging URL on your phone and refine AI responses against real questions.
+          </p>
+        </div>
+
+        <div class="brutal-card tilt-right-1 rounded-3xl p-7 space-y-2.5">
+          <div class="font-mono text-xs font-bold text-[#c51b62] dark:text-[#ff853c]">03 / SHIP</div>
+          <h3 class="font-display-bold text-2xl font-extrabold">Own everything</h3>
+          <p class="text-sm text-[var(--ink-secondary)] leading-relaxed">
+            Go live with full source code ownership, documentation, and clean handover.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         7. CLIENT CONTRACT & PROJECT INQUIRY STUDIO
+         ======================================================================== -->
+    <section id="contract" aria-labelledby="contract-heading" class="scroll-mt-24">
+      <div class="card-stack-wrapper">
+        <div class="card-stack-back-2" aria-hidden="true"></div>
+        <div class="ink-orbit-card relative z-10 overflow-hidden rounded-3xl p-6 sm:p-10 lg:p-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <!-- Left Column -->
+            <div class="lg:col-span-5 space-y-6">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-mono font-bold text-[#c6f32f]">
+                OPEN FOR CONTRACTS
+              </span>
+
+              <h2 id="contract-heading" class="font-display-bold text-4xl sm:text-5xl font-extrabold text-white leading-[1.06]">
+                Let’s build your next release.
+              </h2>
+
+              <p class="text-base text-white/80 leading-relaxed">
+                Share what you need—a landing page, an AI agent setup, or both. I will reply with a clear scope.
+              </p>
+
+              <div class="space-y-3 pt-2">
+                <a
+                  href="https://github.com/naufallariff"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="block rounded-2xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/15 p-4 transition-colors focus-ring"
+                >
+                  <div class="font-mono text-[11px] text-[#06d6c6]">GITHUB PROFILE</div>
+                  <div class="mt-0.5 text-sm font-bold text-white">github.com/naufallariff &rarr;</div>
+                </a>
+
+                <a
+                  href="https://fyura-productivity.vercel.app/dashboard"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="block rounded-2xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/15 p-4 transition-colors focus-ring"
+                >
+                  <div class="font-mono text-[11px] text-[#ff853c]">LIVE SAMPLE</div>
+                  <div class="mt-0.5 text-sm font-bold text-white">fyura-productivity.vercel.app &rarr;</div>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: Scope Form -->
+            <div class="lg:col-span-7">
+              <form id="contractForm" novalidate class="rounded-2xl bg-white/[0.06] border border-white/15 p-5 sm:p-7 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="space-y-1.5">
+                    <label for="clientName" class="block text-xs font-mono uppercase tracking-wider text-white/90">
+                      Name *
+                    </label>
+                    <input
+                      id="clientName"
+                      name="clientName"
+                      type="text"
+                      required
+                      placeholder="Your name"
+                      class="w-full h-11 px-3.5 rounded-xl bg-[#182034] text-white placeholder-white/45 border border-white/25 text-sm focus:outline-none focus:border-[#c6f32f]"
+                    />
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <label for="clientEmail" class="block text-xs font-mono uppercase tracking-wider text-white/90">
+                      Email *
+                    </label>
+                    <input
+                      id="clientEmail"
+                      name="clientEmail"
+                      type="email"
+                      required
+                      placeholder="you@domain.com"
+                      class="w-full h-11 px-3.5 rounded-xl bg-[#182034] text-white placeholder-white/45 border border-white/25 text-sm focus:outline-none focus:border-[#c6f32f]"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="space-y-1.5">
+                    <label for="clientSegment" class="block text-xs font-mono uppercase tracking-wider text-white/90">
+                      Organization
+                    </label>
+                    <select
+                      id="clientSegment"
+                      name="clientSegment"
+                      class="w-full h-11 px-3.5 rounded-xl bg-[#182034] text-white border border-white/25 text-sm focus:outline-none focus:border-[#c6f32f]"
+                    >
+                      <option value="SME / UMKM">SME / UMKM</option>
+                      <option value="Company / Startup">Company / Startup</option>
+                      <option value="Community">Community</option>
+                      <option value="Personal Brand">Personal Brand</option>
+                    </select>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <label for="serviceType" class="block text-xs font-mono uppercase tracking-wider text-white/90">
+                      Service
+                    </label>
+                    <select
+                      id="serviceType"
+                      name="serviceType"
+                      class="w-full h-11 px-3.5 rounded-xl bg-[#182034] text-white border border-white/25 text-sm focus:outline-none focus:border-[#c6f32f]"
+                    >
+                      <option value="Landing Page Build">Landing Page Build</option>
+                      <option value="AI Agents Setup">AI Agents Setup</option>
+                      <option value="Full Landing Page + AI Agent">Full Landing Page + AI Agent</option>
+                      <option value="Custom Web App">Custom Web App</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <label for="projectBrief" class="block text-xs font-mono uppercase tracking-wider text-white/90">
+                    Brief *
+                  </label>
+                  <textarea
+                    id="projectBrief"
+                    name="projectBrief"
+                    rows="3"
+                    required
+                    placeholder="What are you building, and when do you want to launch?"
+                    class="w-full p-3.5 rounded-xl bg-[#182034] text-white placeholder-white/45 border border-white/25 text-sm focus:outline-none focus:border-[#c6f32f]"
+                  ></textarea>
+                </div>
+
+                <div id="formFeedback" role="status" aria-live="polite" class="hidden rounded-xl p-3.5 text-sm"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <button
+                    type="submit"
+                    class="btn-lime h-12 px-6 rounded-xl inline-flex items-center gap-2 text-sm sm:text-base focus-ring"
+                  >
+                    <span>Prepare Scope Brief</span>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                      <path d="M5 12h14M13 5l7 7-7 7"></path>
+                    </svg>
+                  </button>
+
+                  <button
+                    id="copyBriefBtn"
+                    type="button"
+                    class="h-12 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/25 text-xs sm:text-sm font-semibold transition-colors focus-ring"
+                  >
+                    Copy Brief
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       8. FOOTER
+       ======================================================================== -->
+  <footer class="border-t border-[var(--border-subtle)] glass-panel border-x-0 border-b-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-[var(--ink-secondary)]">
+      <div class="flex items-center gap-2.5">
+        <span class="h-2.5 w-2.5 rounded-full bg-[#c6f32f] border border-black/30"></span>
+        <span class="font-display-bold font-bold text-[var(--ink)]">Fyuraa</span>
+        <span>&bull; Naufal Ariff</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 font-mono text-xs">
+        <a href="https://github.com/naufallariff" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ink)] underline-offset-4 hover:underline focus-ring rounded">GitHub</a>
+        <a href="https://fyura-productivity.vercel.app/dashboard" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--ink)] underline-offset-4 hover:underline focus-ring rounded">Fyura App</a>
+        <a href="#contract" class="hover:text-[var(--ink)] underline-offset-4 hover:underline focus-ring rounded">Contract</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       9. PROJECT CASE NOTES MODAL (BRUTALIST DIALOG)
+       ======================================================================== -->
+  <div
+    id="projectModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm"
+  >
+    <div class="brutal-card max-w-xl w-full rounded-3xl p-6 sm:p-8 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div class="space-y-1">
+          <span id="modalBadge" class="inline-block px-2.5 py-0.5 rounded-md font-mono text-xs font-bold bg-[#6842f5]/15 text-[#6842f5] dark:text-[#c6f32f]">
+            NOTES
+          </span>
+          <h3 id="modalTitle" class="font-display-bold text-2xl sm:text-3xl font-extrabold">
+            Project Title
+          </h3>
+        </div>
+        <button
+          id="closeModalBtn"
+          type="button"
+          aria-label="Close project notes"
+          class="btn-secondary h-11 w-11 rounded-xl inline-flex items-center justify-center shrink-0 focus-ring"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <p id="modalSummary" class="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed"></p>
+
+      <div class="space-y-2">
+        <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-[var(--ink-secondary)]">
+          What Was Built
+        </h4>
+        <ul id="modalHighlights" class="space-y-2 text-sm"></ul>
+      </div>
+
+      <div id="modalStack" class="flex flex-wrap gap-2"></div>
+
+      <div id="modalLinks" class="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-3"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       10. INTERACTIVE LOGIC
+       ======================================================================== -->
+  <script>
+    (function () {
+      // Honest separation: Live deployed builds vs deployable client templates
+      const catalogItems = [
+        {
+          id: "fyura-productivity",
+          title: "Fyura Productivity",
+          category: "web-app",
+          categoryLabel: "Web App",
+          status: "Live",
+          statusTone: "live",
+          tiltClass: "tilt-left-1",
+          accent: "#06d6c6",
+          summary: "Personal productivity workspace with 12-column draggable Bento grids, time-block tracking, and spectrum glass tokens.",
+          stack: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL"],
+          liveUrl: "https://fyura-productivity.vercel.app/dashboard",
+          repoUrl: "https://github.com/naufallariff/fyura-productivity/tree/main",
+          highlights: [
+            "6-spectrum color tokens with deliberate navy dark mode.",
+            "Draggable, resizable 12-column Bento dashboard.",
+            "Daily time-block tracker, weekly scheduler, and Kanban board."
+          ]
+        },
+        {
+          id: "fyura-foundation-ds",
+          title: "Fyura Design System",
+          category: "web-app",
+          categoryLabel: "Design System",
+          status: "Live",
+          statusTone: "live",
+          tiltClass: "tilt-right-1",
+          accent: "#6842f5",
+          summary: "Public UI foundation and token exhibition enforcing WCAG AA contrast, 44px touch targets, and SVG orbit framing.",
+          stack: ["Design Tokens", "CSS Color-Mix", "WCAG AA"],
+          liveUrl: "https://fyura-productivity.vercel.app/foundation",
+          repoUrl: "https://github.com/naufallariff/fyura-productivity/tree/main",
+          highlights: [
+            "Independent foreground/background pairs for nested inputs.",
+            "44px minimum hit areas and visible 3px focus rings.",
+            "Full reduced-motion accessibility support."
+          ]
+        },
+        {
+          id: "sme-storefront-blueprint",
+          title: "SME / UMKM Storefront",
+          category: "landing-page",
+          categoryLabel: "Landing Page",
+          status: "Template",
+          statusTone: "template",
+          tiltClass: "tilt-left-2",
+          accent: "#185be8",
+          summary: "Fast mobile landing page structure for local businesses to present offers, pricing, and direct WhatsApp or form orders.",
+          stack: ["Responsive UI", "Conversion Copy", "Fast Load"],
+          repoUrl: "https://github.com/naufallariff",
+          highlights: [
+            "Clear 5-second value headline and offer breakdown.",
+            "Mobile-optimized product cards with zero layout shift.",
+            "Bilingual English or Bahasa Indonesia copywriting."
+          ]
+        },
+        {
+          id: "ai-support-triage-agent",
+          title: "Customer FAQ & Lead Agent",
+          category: "ai-agent",
+          categoryLabel: "AI Agent",
+          status: "Template",
+          statusTone: "template",
+          tiltClass: "tilt-right-2",
+          accent: "#c6f32f",
+          summary: "Grounded AI assistant configured on your business docs to answer customer FAQs and qualify leads safely.",
+          stack: ["Guardrails", "Knowledge Base", "Human Handoff"],
+          repoUrl: "https://github.com/naufallariff",
+          highlights: [
+            "Answers strictly from verified pricing and policy documents.",
+            "Captures contact details and escalates edge cases to humans.",
+            "Tested against real customer questions before launch."
+          ]
+        },
+        {
+          id: "community-hub-portal",
+          title: "Community & Event Hub",
+          category: "landing-page",
+          categoryLabel: "Landing Page",
+          status: "Template",
+          statusTone: "template",
+          tiltClass: "tilt-left-1",
+          accent: "#ff853c",
+          summary: "Landing page for communities and organizations with event schedules, onboarding steps, and member resource guides.",
+          stack: ["Event Schedule", "Onboarding UI", "Accessible Web"],
+          repoUrl: "https://github.com/naufallariff",
+          highlights: [
+            "Clean event timeline and initiative highlights.",
+            "Fast member onboarding flow on mobile devices.",
+            "Optional embedded AI guide for community rules."
+          ]
+        },
+        {
+          id: "internal-ops-agent",
+          title: "Internal SOP Assistant",
+          category: "ai-agent",
+          categoryLabel: "AI Agent",
+          status: "Template",
+          statusTone: "template",
+          tiltClass: "tilt-right-1",
+          accent: "#c51b62",
+          summary: "Internal team AI workflow that answers SOP questions and formats recurring operational summaries.",
+          stack: ["SOP Retrieval", "Structured Output", "Role Prompts"],
+          repoUrl: "https://github.com/naufallariff",
+          highlights: [
+            "Indexes internal playbooks for instant team lookup.",
+            "Outputs clean Markdown/JSON briefs for trackers.",
+            "Built with transparent role boundaries."
+          ]
+        }
+      ];
+
+      // Theme Management
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const iconSun = document.getElementById("iconSun");
+      const iconMoon = document.getElementById("iconMoon");
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          htmlEl.classList.add("dark");
+          iconSun.classList.remove("hidden");
+          iconMoon.classList.add("hidden");
+        } else {
+          htmlEl.classList.remove("dark");
+          iconSun.classList.add("hidden");
+          iconMoon.classList.remove("hidden");
+        }
+      }
+
+      const savedTheme = localStorage.getItem("fyuraa-theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+      themeToggle.addEventListener("click", () => {
+        const nextTheme = htmlEl.classList.contains("dark") ? "light" : "dark";
+        localStorage.setItem("fyuraa-theme", nextTheme);
+        applyTheme(nextTheme);
+      });
+
+      // Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileNav = document.getElementById("mobileNav");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        const isOpen = !mobileNav.classList.contains("hidden");
+        mobileNav.classList.toggle("hidden");
+        mobileMenuBtn.setAttribute("aria-expanded", String(!isOpen));
+      });
+
+      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileNav.classList.add("hidden");
+          mobileMenuBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // Catalog Rendering & Filtering
+      const catalogGrid = document.getElementById("catalogGrid");
+      const catalogCount = document.getElementById("catalogCount");
+      const catalogEmptyState = document.getElementById("catalogEmptyState");
+      const catalogSearch = document.getElementById("catalogSearch");
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+
+      let activeCategory = "all";
+      let searchQuery = "";
+
+      function renderCatalog() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = catalogItems.filter((item) => {
+          const matchesCategory = activeCategory === "all" || item.category === activeCategory;
+          const matchesQuery =
+            !q ||
+            item.title.toLowerCase().includes(q) ||
+            item.summary.toLowerCase().includes(q) ||
+            item.stack.some((tag) => tag.toLowerCase().includes(q));
+          return matchesCategory && matchesQuery;
+        });
+
+        catalogCount.textContent = String(filtered.length);
+
+        if (filtered.length === 0) {
+          catalogGrid.innerHTML = "";
+          catalogGrid.classList.add("hidden");
+          catalogEmptyState.classList.remove("hidden");
+          return;
+        }
+
+        catalogEmptyState.classList.add("hidden");
+        catalogGrid.classList.remove("hidden");
+
+        catalogGrid.innerHTML = filtered
+          .map((item) => {
+            const isLive = item.statusTone === "live";
+            const statusClasses = isLive
+              ? "bg-[#c6f32f] text-[#101522] border border-[#101522]"
+              : "bg-[var(--surface-subtle)] text-[var(--ink)] border border-[var(--border-subtle)]";
+
+            const liveButtonHtml = item.liveUrl
+              ? `<a href="${item.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-lime h-10 px-3.5 rounded-xl inline-flex items-center gap-1.5 text-xs focus-ring">
+                   <span>Live</span>
+                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                 </a>`
+              : "";
+
+            const repoButtonHtml = item.repoUrl
+              ? `<a href="${item.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn-secondary h-10 px-3.5 rounded-xl inline-flex items-center gap-1.5 text-xs focus-ring">
+                   <span>Code</span>
+                 </a>`
+              : "";
+
+            return `
+              <article class="brutal-card ${item.tiltClass} rounded-3xl p-6 flex flex-col justify-between space-y-5 min-w-0">
+                <div class="space-y-3.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-[11px] uppercase tracking-wider font-bold text-[var(--ink-secondary)]">
+                      ${item.categoryLabel}
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md font-mono text-[11px] font-bold ${statusClasses}">
+                      ${item.status}
+                    </span>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <h3 class="font-display-bold text-2xl font-extrabold leading-tight break-words">
+                      ${item.title}
+                    </h3>
+                    <p class="text-sm text-[var(--ink-secondary)] leading-relaxed">
+                      ${item.summary}
+                    </p>
+                  </div>
+
+                  <div class="flex flex-wrap gap-1.5 pt-1">
+                    ${item.stack
+                      .map(
+                        (tag) =>
+                          `<span class="px-2.5 py-1 rounded-lg bg-[var(--surface-subtle)] font-mono text-[11px] font-semibold">${tag}</span>`
+                      )
+                      .join("")}
+                  </div>
+                </div>
+
+                <div class="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    ${liveButtonHtml}
+                    ${repoButtonHtml}
+                  </div>
+                  <button
+                    type="button"
+                    data-open-modal="${item.id}"
+                    class="open-modal-btn h-10 px-3 rounded-xl text-xs font-bold text-[#185be8] dark:text-[#06d6c6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors focus-ring"
+                  >
+                    Details &rarr;
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        document.querySelectorAll(".open-modal-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-open-modal");
+            openProjectModal(id);
+          });
+        });
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.getAttribute("data-filter");
+          filterBtns.forEach((b) => {
+            b.classList.remove("bg-[#101522]", "text-[#c6f32f]", "border-2", "border-[#101522]", "dark:bg-[#c6f32f]", "dark:text-[#101522]", "font-bold");
+            b.classList.add("btn-secondary");
+          });
+          btn.classList.remove("btn-secondary");
+          btn.classList.add("bg-[#101522]", "text-[#c6f32f]", "border-2", "border-[#101522]", "dark:bg-[#c6f32f]", "dark:text-[#101522]", "font-bold");
+          renderCatalog();
+        });
+      });
+
+      catalogSearch.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderCatalog();
+      });
+
+      resetFiltersBtn.addEventListener("click", () => {
+        activeCategory = "all";
+        searchQuery = "";
+        catalogSearch.value = "";
+        filterBtns[0].click();
+      });
+
+      renderCatalog();
+
+      // Accessible Project Notes Modal
+      const projectModal = document.getElementById("projectModal");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      const modalBadge = document.getElementById("modalBadge");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalSummary = document.getElementById("modalSummary");
+      const modalHighlights = document.getElementById("modalHighlights");
+      const modalStack = document.getElementById("modalStack");
+      const modalLinks = document.getElementById("modalLinks");
+      let lastFocusedElement = null;
+
+      function openProjectModal(id) {
+        const item = catalogItems.find((p) => p.id === id);
+        if (!item) return;
+
+        lastFocusedElement = document.activeElement;
+        modalBadge.textContent = `${item.categoryLabel.toUpperCase()} • ${item.status.toUpperCase()}`;
+        modalTitle.textContent = item.title;
+        modalSummary.textContent = item.summary;
+
+        modalHighlights.innerHTML = item.highlights
+          .map(
+            (h) => `
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-2 w-2 rounded-full shrink-0" style="background-color: ${item.accent}"></span>
+              <span>${h}</span>
+            </li>`
+          )
+          .join("");
+
+        modalStack.innerHTML = item.stack
+          .map((tag) => `<span class="px-3 py-1 rounded-lg bg-[var(--surface-subtle)] font-mono text-xs font-semibold">${tag}</span>`)
+          .join("");
+
+        let linksHtml = "";
+        if (item.liveUrl) {
+          linksHtml += `<a href="${item.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-lime h-11 px-4 rounded-xl inline-flex items-center gap-2 text-xs sm:text-sm focus-ring">Open Live</a>`;
+        }
+        if (item.repoUrl) {
+          linksHtml += `<a href="${item.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn-secondary h-11 px-4 rounded-xl inline-flex items-center gap-2 text-xs sm:text-sm focus-ring">GitHub</a>`;
+        }
+        linksHtml += `<button type="button" id="modalRequestSimilar" class="btn-secondary h-11 px-4 rounded-xl inline-flex items-center gap-2 text-xs sm:text-sm focus-ring">Request Similar</button>`;
+        modalLinks.innerHTML = linksHtml;
+
+        document.getElementById("modalRequestSimilar").addEventListener("click", () => {
+          closeProjectModal();
+          const serviceSelect = document.getElementById("serviceType");
+          serviceSelect.value = item.category === "ai-agent" ? "AI Agents Setup" : "Landing Page Build";
+          document.getElementById("projectBrief").value = `Interested in "${item.title}". `;
+          document.getElementById("contract").scrollIntoView({ behavior: "smooth" });
+          document.getElementById("clientName").focus();
+        });
+
+        projectModal.classList.remove("hidden");
+        closeModalBtn.focus();
+      }
+
+      function closeProjectModal() {
+        projectModal.classList.add("hidden");
+        if (lastFocusedElement) lastFocusedElement.focus();
+      }
+
+      closeModalBtn.addEventListener("click", closeProjectModal);
+      projectModal.addEventListener("click", (e) => {
+        if (e.target === projectModal) closeProjectModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !projectModal.classList.contains("hidden")) {
+          closeProjectModal();
+        }
+      });
+
+      // Service Card Prefill & Contract Scope Form
+      document.querySelectorAll(".select-service-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const chosenService = btn.getAttribute("data-select-service");
+          const serviceSelect = document.getElementById("serviceType");
+          serviceSelect.value = chosenService;
+          document.getElementById("contract").scrollIntoView({ behavior: "smooth" });
+          setTimeout(() => document.getElementById("clientName").focus(), 350);
+        });
+      });
+
+      const contractForm = document.getElementById("contractForm");
+      const formFeedback = document.getElementById("formFeedback");
+      const copyBriefBtn = document.getElementById("copyBriefBtn");
+
+      function buildFormattedBrief() {
+        const name = document.getElementById("clientName").value.trim() || "[Name]";
+        const email = document.getElementById("clientEmail").value.trim() || "[Email]";
+        const segment = document.getElementById("clientSegment").value;
+        const service = document.getElementById("serviceType").value;
+        const brief = document.getElementById("projectBrief").value.trim() || "[Brief]";
+
+        return [
+          "FYURAA SCOPE BRIEF",
+          `Client: ${name} (${email})`,
+          `Organization: ${segment}`,
+          `Service: ${service}`,
+          `Goal & Timeline: ${brief}`
+        ].join("\n");
+      }
+
+      function showFormMessage(message, isError) {
+        formFeedback.textContent = message;
+        formFeedback.classList.remove("hidden", "bg-[#c51b62]/20", "text-[#ff9ec5]", "border", "border-[#c51b62]", "bg-[#06d6c6]/20", "text-[#06d6c6]", "border-[#06d6c6]");
+        if (isError) {
+          formFeedback.classList.add("bg-[#c51b62]/20", "text-[#ff9ec5]", "border", "border-[#c51b62]");
+        } else {
+          formFeedback.classList.add("bg-[#06d6c6]/20", "text-[#06d6c6]", "border", "border-[#06d6c6]");
+        }
+      }
+
+      contractForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("clientName").value.trim();
+        const email = document.getElementById("clientEmail").value.trim();
+        const brief = document.getElementById("projectBrief").value.trim();
+
+        if (!name || !email || !email.includes("@") || !brief) {
+          showFormMessage("Please fill in your name, valid email, and a short brief.", true);
+          return;
+        }
+
+        showFormMessage(
+          `Scope brief ready for ${name} (${document.getElementById("serviceType").value}). Copy it or reach out via github.com/naufallariff.`,
+          false
+        );
+      });
+
+      copyBriefBtn.addEventListener("click", () => {
+        const text = buildFormattedBrief();
+        const tempArea = document.createElement("textarea");
+        tempArea.value = text;
+        tempArea.style.position = "fixed";
+        tempArea.style.opacity = "0";
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        try {
+          document.execCommand("copy");
+          showFormMessage("Scope brief copied to clipboard.", false);
+        } catch (err) {
+          showFormMessage("Copy failed. Please select and copy manually.", true);
+        } finally {
+          document.body.removeChild(tempArea);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
