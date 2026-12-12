@@ -23,7 +23,7 @@
 
 ## Overview
 
-**Fyuraa Studio** presents custom landing pages, web/desktop builds, and practical AI agent workflows for SMEs, companies, and communities. Every project entry is backed by inspectable repositories, live deployments, and honest status labels (`Live`, `Case Study`, `Template`) with zero fabricated metrics.
+**Fyuraa Studio** is a showroom for websites and business tools, with landing pages, product catalogs and small website fixes. The catalog separates personal projects from three deliverables for Uwais Telur: a website, desktop POS and release site. Project details include actual screenshots and links to public work.
 
 ---
 

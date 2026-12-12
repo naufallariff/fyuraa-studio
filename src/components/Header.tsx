@@ -31,7 +31,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
             </svg>
           </span>
           <span className="font-display-bold text-lg font-extrabold tracking-tight">
-            Fyuraa
+            Fyuraa Studio
           </span>
         </a>
 

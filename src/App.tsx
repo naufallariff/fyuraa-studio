@@ -38,7 +38,7 @@ export function App() {
 
       <footer className="border-t border-[var(--border-subtle)] py-8 mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono-meta text-[var(--ink-secondary)]">
-          <p>Fyuraa / Web Engineering &amp; AI Agents Setup</p>
+          <p>Fyuraa Studio / Websites &amp; small web fixes</p>
           <p>Built with Vite, React, TypeScript &amp; Tailwind CSS</p>
         </div>
       </footer>

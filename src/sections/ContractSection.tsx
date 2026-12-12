@@ -69,26 +69,25 @@ export function ContractSection({ selectedService }: ContractSectionProps) {
               Ready to build something real?
             </h2>
             <p className="text-sm sm:text-base text-white/80 leading-relaxed">
-              Generate a clean project brief and send it over, or inspect my live
-              work on GitHub first.
+              Copy a brief, then send it to naufalarif09@gmail.com. This form copies text only; it does not send a message.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-2">
               <a
-                href={BRAND_LINKS.githubProfile}
+                href="mailto:naufalarif09@gmail.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="h-11 px-4 inline-flex items-center justify-center rounded-xl text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/25 transition-colors focus-ring"
               >
-                GitHub Profile
+                Email Naufal
               </a>
               <a
-                href={BRAND_LINKS.fyuraLive}
+                href={BRAND_LINKS.personalPortfolio}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="h-11 px-4 inline-flex items-center justify-center rounded-xl text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/25 transition-colors focus-ring"
               >
-                Fyura Live App
+                Naufal Portfolio
               </a>
             </div>
           </div>
@@ -168,8 +167,8 @@ export function ContractSection({ selectedService }: ContractSectionProps) {
                 className="w-full h-11 px-3.5 rounded-xl bg-[#182034] text-white border border-white/25 text-sm focus-ring"
               >
                 <option value="Landing Page">Landing Page</option>
-                <option value="AI Agent Setup">AI Agent Setup</option>
-                <option value="Both">Both (Landing Page + AI Agent)</option>
+                <option value="Product Catalog">Product Catalog</option>
+                <option value="Small Web Fix">Small Web Fix</option>
               </select>
             </div>
 
@@ -201,7 +200,7 @@ export function ContractSection({ selectedService }: ContractSectionProps) {
                 {copied ? "Brief Copied to Clipboard!" : "Copy Scope Brief"}
               </button>
               <span className="text-xs font-mono-meta text-white/60">
-                Zero spam. Direct scope handoff.
+                Copy only. Send the brief by email.
               </span>
             </div>
           </form>

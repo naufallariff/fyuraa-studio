@@ -23,11 +23,25 @@
   - Separated `src/types/`, `src/data/`, `src/styles/`, `src/components/`, and `src/sections/`.
   - Verified TypeScript typecheck and production Vite build.
 
-- [ ] **M3: Uwais Telur Case Studies & Interactive Screenshot Gallery**
-  - Convert collected `.png` screenshots to optimized `.webp` assets in `public/media/` or `src/assets/`.
-  - Add Uwais Telur Website & POS entries to `src/data/catalog.ts`.
-  - Add tabbed modal (`Overview`, `Screenshots`, `Stack & Notes`) with keyboard-accessible gallery.
+- [x] **M3: Uwais Telur Case Studies & Interactive Screenshot Gallery**
+  - Added inspected project overview PNGs in `public/media/projects/`.
+  - Added website, desktop POS and release-site catalog entries.
+  - Added selectable screenshots to the existing detail modal with viewport scrolling and keyboard focus handling.
 
 - [ ] **M4: Future Enhancements (Deferred)**
   - Remotion-rendered showcase `.webm`/`.mp4` or lazy-loaded `@remotion/player`.
   - Optional lazy-loaded 3D device/orb showcase (`@react-three/fiber`).
+
+### Studio content batch (2026-12-12)
+- Showroom/service content refresh implemented with existing components; see studio-content-checks.md for contract, sources and validation.
+- Public Rust v2 UI notes linked; legacy images not used. Gallery completed in the following batch.
+- Local preview retained; manager to synchronize roadmap/Vault after the batch.
+
+### Studio gallery batch (2026-12-12)
+- Replaced public relationship labels with neutral business context; refreshed title and direct owner email.
+- Completed overview images for all four detail views, including inspected Rust v2 demo screenshots and selectable POS gallery using existing UI styles.
+- Content/type/build/diff checks passed; desktop/mobile visual evidence and browser limits recorded in studio-content-checks.md. No push/deploy; manager handles Vault sync.
+
+### Release review
+- Content/gallery checks, typecheck and build passed locally; Pages base-path verification and PR CI are release gates.
+- Production stays on main until the PR is merged and its Pages deployment succeeds.
