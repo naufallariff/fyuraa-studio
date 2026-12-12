@@ -23,6 +23,7 @@ export interface CatalogItem {
   liveLabel?: string;
   repoUrl?: string;
   highlights: string[];
+  images: { src: string; alt: string; caption: string }[];
 }
 
 export interface CategoryTab {
@@ -38,7 +39,7 @@ export interface ServicePackage {
   deliverables: string[];
   badgeColor: string;
   featured?: boolean;
-  preselectedService: "Landing Page" | "AI Agent Setup" | "Both";
+  preselectedService: "Landing Page" | "Product Catalog" | "Small Web Fix";
 }
 
 export interface CraftItem {

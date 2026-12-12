@@ -9,22 +9,21 @@ export function HeroSection() {
       <div className="lg:col-span-7 space-y-6">
         <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-panel text-xs font-mono-meta font-medium tracking-wide">
           <span className="h-2.5 w-2.5 rounded-full bg-[#06d6c6]" />
-          <span>SMEs / Companies / Communities</span>
+          <span>Websites for small businesses</span>
         </div>
 
         <h1
           id="hero-heading"
           className="font-display-bold text-5xl sm:text-6xl lg:text-[4.35rem] font-extrabold leading-[1.02]"
         >
-          Websites that sell.
+          A clear home online.
           <span className="block text-[#185be8] dark:text-[#06d6c6]">
-            AI agents that work.
+            Built around your work.
           </span>
         </h1>
 
         <p className="text-lg sm:text-xl text-[var(--ink-secondary)] max-w-xl leading-relaxed">
-          I design bold landing pages and practical AI agent workflows backed by live
-          deployments and open repositories.
+          Fyuraa Studio is my showroom for real projects and simple web services: landing pages, product catalogs and small web fixes.
         </p>
 
         <div className="flex flex-wrap items-center gap-3.5 pt-1">
@@ -63,18 +62,18 @@ export function HeroSection() {
           </div>
           <div>
             <p className="font-display-bold text-xl sm:text-2xl font-extrabold tabular-nums">
-              Web + AI
+              Web builds
             </p>
             <p className="text-xs text-[var(--ink-secondary)] mt-0.5">
-              Landing pages &amp; agents
+              Pages &amp; catalogs
             </p>
           </div>
           <div>
             <p className="font-display-bold text-xl sm:text-2xl font-extrabold tabular-nums">
-              SME &amp; Teams
+              Small scope
             </p>
             <p className="text-xs text-[var(--ink-secondary)] mt-0.5">
-              Built for real buyers
+              Agreed before we build
             </p>
           </div>
         </div>
@@ -110,21 +109,20 @@ export function HeroSection() {
                   <span className="h-2 w-2 rounded-full bg-[#c6f32f]" />
                   Live Proof
                 </span>
-                <span className="text-xs font-mono-meta text-white/70">Flagship Build</span>
+                <span className="text-xs font-mono-meta text-white/70">Business project</span>
               </div>
 
               <div className="space-y-2">
                 <h2 className="font-display-bold text-2xl sm:text-3xl font-extrabold text-white">
-                  Fyura Productivity
+                  Uwais Telur
                 </h2>
                 <p className="text-sm text-white/80 leading-relaxed">
-                  Full-stack workspace featuring 12-column draggable Bento grids,
-                  time-block tracking, and spectrum glass tokens.
+                  A product website, desktop POS and release site for Uwais Telur. Three tools for the same business.
                 </p>
               </div>
 
               <div className="flex flex-wrap gap-2">
-                {["Next.js", "TypeScript", "Design Tokens", "PostgreSQL"].map((tag) => (
+                {["Website", "Tauri / Rust", "SQLite", "Release site"].map((tag) => (
                   <span
                     key={tag}
                     className="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-xs font-mono-meta text-white/90"
@@ -136,20 +134,20 @@ export function HeroSection() {
 
               <div className="pt-2 flex flex-wrap gap-3">
                 <a
-                  href={BRAND_LINKS.fyuraLive}
+                  href={BRAND_LINKS.uwaisWebsite}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center h-11 px-4 rounded-xl text-sm btn-lime focus-ring"
                 >
-                  Open Live App
+                  Visit Website
                 </a>
                 <a
-                  href={BRAND_LINKS.fyuraRepo}
+                  href={BRAND_LINKS.uwaisReleases}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center h-11 px-4 rounded-xl text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/25 transition-colors focus-ring"
                 >
-                  View GitHub
+                  Release Site
                 </a>
               </div>
             </div>

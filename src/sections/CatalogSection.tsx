@@ -39,7 +39,7 @@ export function CatalogSection({ onSelectProject }: CatalogSectionProps) {
             id="catalog-heading"
             className="font-display-bold text-4xl sm:text-5xl font-extrabold"
           >
-            Proof of work &amp; blueprints.
+            Real projects, clear context.
           </h2>
         </div>
 

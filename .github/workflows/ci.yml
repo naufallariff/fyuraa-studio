@@ -30,8 +30,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Content and image contract
+        run: node docs/studio-content.contract.mjs
+
       - name: Typecheck
         run: npm run typecheck
 
       - name: Build production bundle
+        env:
+          VITE_BASE_PATH: /${{ github.event.repository.name }}/
         run: npm run build

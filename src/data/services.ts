@@ -4,6 +4,9 @@ export const BRAND_LINKS = {
   githubProfile: "https://github.com/naufallariff",
   fyuraRepo: "https://github.com/naufallariff/fyura-productivity/tree/main",
   fyuraLive: "https://fyura-productivity.vercel.app/dashboard",
+  personalPortfolio: "https://naufalarif.vercel.app/en",
+  uwaisWebsite: "https://uwais-telur-website.pages.dev/",
+  uwaisReleases: "https://naufallariff.github.io/uwais-telur-releases/",
   fyuraFoundation: "https://fyura-productivity.vercel.app/foundation",
 } as const;
 
@@ -13,79 +16,79 @@ export const SERVICE_PACKAGES: ServicePackage[] = [
     eyebrow: "01 / WEB BUILD",
     title: "Custom Landing Pages",
     description:
-      "Conversion-focused pages for SMEs, companies, and communities with crisp hierarchy and zero layout shift.",
+      "A clear page to introduce your business, explain your offer and help visitors contact you.",
     deliverables: [
       "Tailored copy structure & responsive layout",
-      "WCAG AA contrast & 44px touch targets",
-      "Direct WhatsApp, form, or booking inquiry flow",
+      "Mobile layout and keyboard navigation checks",
+      "A clear contact or WhatsApp link",
     ],
     badgeColor: "#185be8",
     preselectedService: "Landing Page",
   },
   {
-    id: "ai-agent",
-    eyebrow: "02 / AUTOMATION",
-    title: "AI Agents Setup",
+    id: "product-catalog",
+    eyebrow: "02 / PRODUCT CATALOG",
+    title: "Product Catalog",
     description:
-      "Practical AI workflows grounded in your verified docs with strict guardrails and human handoff.",
+      "A simple product catalog with details and a WhatsApp or inquiry link.",
     deliverables: [
-      "Use-case scoping & role instruction design",
-      "Knowledge-source connection & fallback rules",
-      "Edge-case testing & maintenance guide",
+      "Product list and detail sections",
+      "WhatsApp or inquiry links",
+      "Mobile checks and a handover guide",
     ],
     badgeColor: "#c6f32f",
     featured: true,
-    preselectedService: "AI Agent Setup",
+    preselectedService: "Product Catalog",
   },
   {
-    id: "bundle",
-    eyebrow: "03 / FULL LAUNCH",
-    title: "Site + AI Concierge",
+    id: "small-web-fix",
+    eyebrow: "03 / WEB FIXES",
+    title: "Small Web Fixes",
     description:
-      "Combine a high-clarity landing page with a grounded AI assistant that answers visitor questions and routes leads.",
+      "Help with a broken layout, unclear content or a small issue on an existing website.",
     deliverables: [
-      "Complete responsive landing page build",
-      "Embedded FAQ & lead qualification agent",
-      "Post-launch handoff & documentation",
+      "Review the issue and agree on scope",
+      "Fix the agreed page or feature",
+      "Check the change and explain the result",
     ],
     badgeColor: "#c51b62",
-    preselectedService: "Both",
+    preselectedService: "Small Web Fix",
   },
 ];
 
 export const CRAFT_ITEMS: CraftItem[] = [
   {
     eyebrow: "SYSTEMS",
-    title: "Token-Driven Design Systems",
+    title: "Consistent page styles",
     description:
-      "Every color, surface, border, and focus ring lives in clean CSS tokens with verified light and navy dark mode contrast.",
+      "I use shared styles to keep pages consistent and check text, controls and mobile layouts.",
     accent: "#6842f5",
     tiltClass: "tilt-left-1",
     spanClass: "lg:col-span-7",
   },
   {
     eyebrow: "PERFORMANCE",
-    title: "Fast Static & React Builds",
+    title: "Static & React websites",
     description:
-      "Compiled Tailwind CSS, code-split modals, and zero runtime bloat so pages stay well under LCP < 2.5s.",
+      "I choose a simple setup for the agreed scope and check the site before handover.",
     accent: "#06d6c6",
     tiltClass: "tilt-right-1",
     spanClass: "lg:col-span-5",
   },
   {
-    eyebrow: "AI ENGINEERING",
-    title: "Grounded Agent Guardrails",
+    eyebrow: "WORKFLOW",
+    title: "AI-assisted development",
     description:
-      "Assistants answer from verified business documents, admit uncertainty cleanly, and hand off edge cases to humans.",
+      "I use AI tools to help draft, code and review. I check the work before delivery.",
     accent: "#c6f32f",
     tiltClass: "tilt-right-2",
     spanClass: "lg:col-span-5",
   },
   {
     eyebrow: "HONESTY",
-    title: "Proof Over Agency Hype",
+    title: "Work you can inspect",
     description:
-      "No fabricated client counts or fake testimonials. Live builds, public GitHub repos, and clear status labels only.",
+      "The catalog separates personal projects from work for Uwais Telur. Links show the actual work.",
     accent: "#ff853c",
     tiltClass: "tilt-left-2",
     spanClass: "lg:col-span-7",
@@ -102,16 +105,16 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
   {
     step: "02 / Build",
-    title: "Atomic Slices & Review",
+    title: "Build & Review",
     description:
-      "You inspect working previews early—copy, responsive layout, accessibility, and agent edge cases verified step by step.",
+      "You review a working preview. We check the copy, mobile layout and agreed features.",
     accent: "#6842f5",
   },
   {
     step: "03 / Ship",
     title: "Deploy & Clean Handoff",
     description:
-      "Production deployment with clean documentation, GitHub history, and full ownership of your code and workflows.",
+      "We agree on hosting and handover. You receive the site files and notes for future updates.",
     accent: "#c6f32f",
   },
 ];

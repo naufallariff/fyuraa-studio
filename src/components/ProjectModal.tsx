@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CatalogItem } from "../types/catalog";
 
 interface ProjectModalProps {
@@ -7,17 +7,36 @@ interface ProjectModalProps {
 }
 
 export function ProjectModal({ item, onClose }: ProjectModalProps) {
+  const [imageIndex, setImageIndex] = useState(0);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!item) return;
+    setImageIndex(0);
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     closeBtnRef.current?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+      if (e.key === "Tab") {
+        const buttons = dialogRef.current?.querySelectorAll<HTMLElement>("button, a[href]");
+        if (buttons?.length) {
+          const first = buttons[0];
+          const last = buttons[buttons.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus();
+    };
   }, [item, onClose]);
 
   if (!item) return null;
@@ -32,7 +51,7 @@ export function ProjectModal({ item, onClose }: ProjectModalProps) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-xl rounded-3xl brutal-card p-6 sm:p-8 space-y-6 bg-[var(--surface-solid)]">
+      <div ref={dialogRef} className="w-full max-w-xl max-h-[90dvh] overflow-y-auto rounded-3xl brutal-card p-6 sm:p-8 space-y-6 bg-[var(--surface-solid)]">
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
@@ -74,6 +93,26 @@ export function ProjectModal({ item, onClose }: ProjectModalProps) {
         <p className="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
           {item.summary}
         </p>
+
+        <section aria-label="Project screenshots" className="space-y-3">
+          <figure className="space-y-2">
+            <a href={`${import.meta.env.BASE_URL}${item.images[imageIndex]?.src ?? item.images[0].src}`} target="_blank" rel="noopener noreferrer" className="block rounded-xl focus-ring">
+              <img src={`${import.meta.env.BASE_URL}${item.images[imageIndex]?.src ?? item.images[0].src}`} alt={item.images[imageIndex]?.alt ?? item.images[0].alt} className="w-full h-auto rounded-xl border border-[var(--border-subtle)]" />
+            </a>
+            <figcaption aria-live="polite" className="text-xs text-[var(--ink-secondary)]">
+              {item.images[imageIndex]?.caption ?? item.images[0].caption} Open image for full size.
+            </figcaption>
+          </figure>
+          {item.images.length > 1 && (
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Choose screenshot">
+              {item.images.map((image, index) => (
+                <button key={image.src} type="button" onClick={() => setImageIndex(index)} aria-pressed={index === imageIndex} className={`h-11 px-4 rounded-xl text-sm focus-ring cursor-pointer ${index === imageIndex ? "btn-lime" : "btn-secondary"}`}>
+                  View {index + 1}
+                </button>
+              ))}
+            </div>
+          )}
+        </section>
 
         <div className="space-y-2.5">
           <h4 className="font-mono-meta text-xs uppercase tracking-wider text-[var(--ink-secondary)]">
